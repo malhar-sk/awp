@@ -1,0 +1,30 @@
+<!-- HOW TO RUN (cmd / terminal, from inside this folder; Docker Desktop must be open and say "Engine running"):
+  docker build -t awp-site .
+  docker run -d --name awp-site -p 8080:80 awp-site
+  (open http://localhost:8080 in a browser)
+  docker stop awp-site
+  docker rm awp-site
+  First time? The install steps for Docker are at the top of the file named Dockerfile in this folder.
+
+  P7 - The page that the container serves. The Dockerfile copies this file into nginx.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dockerized</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0f1b2b; font-family: Arial, sans-serif; }
+  .card { background: #fff; border-radius: 14px; padding: 2.2rem; width: 320px; text-align: center; }
+  h1 { color: #1f4e79; font-size: 1.3rem; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div style="font-size:2.5rem">&#128051;</div>
+  <h1>Running in Docker</h1>
+  <p>This static page is served by nginx inside a Docker container.</p>
+</div>
+</body>
+</html>
