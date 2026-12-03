@@ -1,0 +1,68 @@
+<!-- HOW TO RUN (cmd / terminal, from inside this folder):
+  start form.html            (Windows)
+  open form.html             (Mac)
+  xdg-open form.html         (Linux)
+  or simply double-click form.html. No server and no internet needed.
+  Try a 9-digit phone or a 2-letter name: an error appears next to the field.
+  A valid form is saved in localStorage and shown in the summary below it.
+
+  P4 - Form validation with JavaScript: regex checks, error messages, Local Storage, summary.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Registration</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 420px; margin: 2rem auto; }
+  label { display: block; margin-top: .7rem; }
+  input, select { width: 100%; padding: .4rem; box-sizing: border-box; }
+  .err { color: #c0392b; font-size: .85rem; }
+  button { margin-top: 1rem; padding: .5rem 1.2rem; }
+  #summary { margin-top: 1.5rem; background: #eaf1f8; padding: .5rem 1rem; }
+</style>
+</head>
+<body>
+<h2>Student Registration</h2>
+<form id="form" novalidate>
+  <label>Name (min 3 letters) <input id="name"></label><span class="err" id="e_name"></span>
+  <label>Roll number <input id="roll" type="number"></label><span class="err" id="e_roll"></span>
+  <label>Class
+    <select id="cls"><option value="">Select</option><option>FY</option><option>SY</option><option>TY</option></select>
+  </label><span class="err" id="e_cls"></span>
+  <label>Phone (10 digits) <input id="phone"></label><span class="err" id="e_phone"></span>
+  <label>Email <input id="email"></label><span class="err" id="e_email"></span>
+  <button>Register</button>
+</form>
+<div id="summary" hidden></div>
+<script>
+const $ = id => document.getElementById(id);
+
+// each rule: field id -> [test, message]
+const rules = {
+  name:  [v => v.trim().length >= 3,               'Name must have at least 3 characters.'],
+  roll:  [v => Number(v) >= 1,                     'Enter a roll number of 1 or more.'],
+  cls:   [v => v !== '',                           'Select a class.'],
+  phone: [v => /^[0-9]{10}$/.test(v),              'Phone must be exactly 10 digits.'],
+  email: [v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), 'Enter a valid email.']
+};
+
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  let ok = true;
+  const data = {};
+  for (const id in rules) {
+    data[id] = $(id).value;
+    const valid = rules[id][0](data[id]);
+    $('e_' + id).textContent = valid ? '' : rules[id][1];
+    if (!valid) ok = false;
+  }
+  if (!ok) return;
+  localStorage.setItem('student', JSON.stringify(data));      // save
+  const s = JSON.parse(localStorage.getItem('student'));      // read back
+  $('summary').hidden = false;
+  $('summary').innerHTML = `<h3>Saved</h3><p>${s.name}, roll ${s.roll}, ${s.cls}<br>${s.phone}, ${s.email}</p>`;
+});
+</script>
+</body>
+</html>

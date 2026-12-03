@@ -1,0 +1,67 @@
+<!-- HOW TO RUN (cmd / terminal, from inside this folder):
+  start resume.html          (Windows)
+  open resume.html           (Mac)
+  xdg-open resume.html       (Linux)
+  or simply double-click resume.html. No server and no internet needed.
+  Shrink the browser window below 560 px to see the layout switch to one column.
+
+  P1 - Resume page: semantic HTML + CSS (flexbox header, grid body, responsive media query).
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume - Malhar Satishkumar</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #eef1f5; margin: 0; padding: 1rem; }
+  .resume { max-width: 760px; margin: auto; background: #fff; border-radius: 8px; overflow: hidden; }
+  header { display: flex; align-items: center; gap: 1rem; background: #1f4e79; color: #fff; padding: 1rem 1.5rem; }
+  .avatar { width: 64px; height: 64px; border-radius: 50%; background: #fff; color: #1f4e79; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.5rem; }
+  header h1 { margin: 0; font-size: 1.4rem; }
+  header p { margin: .2rem 0 0; font-size: .85rem; }
+  .grid { display: grid; grid-template-columns: 1fr 2fr; }
+  aside { background: #f6f8fa; }
+  section { padding: .8rem 1.2rem; border-bottom: 1px solid #e5e8ec; }
+  h2 { margin: 0 0 .4rem; font-size: .9rem; text-transform: uppercase; color: #1f4e79; }
+  ul { margin: 0; padding-left: 1.1rem; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="resume">
+  <header>
+    <div class="avatar">MS</div>
+    <div>
+      <h1>Malhar Satishkumar</h1>
+      <p>B.Tech CSE student, Pimpri Chinchwad University (PCU)</p>
+      <p>malharsatishkumar@gmail.com | Pune, India | github.com/jaimalharsk</p>
+    </div>
+  </header>
+  <div class="grid">
+    <aside>
+      <section>
+        <h2>Education</h2>
+        <p><b>B.Tech CSE</b>, 2023-27<br>Pimpri Chinchwad University, Pune</p>
+        <p><b>HSC, Science</b>, 2021-23<br>PCM + Computer Science</p>
+      </section>
+      <section>
+        <h2>Certifications</h2>
+        <ul><li>Web Development Fundamentals</li><li>Git and Version Control Basics</li></ul>
+      </section>
+    </aside>
+    <main>
+      <section>
+        <h2>Objective</h2>
+        <p>CSE undergraduate seeking opportunities in full-stack web development, cloud computing and computer networks.</p>
+      </section>
+      <section>
+        <h2>Projects</h2>
+        <p><b>Ecommerce Admin Dashboard</b> - responsive dashboard with Bootstrap cards and an AJAX registration flow.</p>
+        <p><b>Unified Task Manager</b> - React board and Angular admin sharing one Express + MongoDB API.</p>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

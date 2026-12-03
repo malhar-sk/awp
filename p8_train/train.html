@@ -1,0 +1,55 @@
+<!-- HOW TO RUN (cmd / terminal, from inside this folder):
+  start train.html           (Windows)
+  open train.html            (Mac)
+  xdg-open train.html        (Linux)
+  or simply double-click train.html. No server and no internet needed.
+  Click Start, Stop, Faster, Slower: the train reacts and every click is added to the event log.
+
+  P8 - Moving train with event handling: click events, setInterval animation, event log.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Moving Train</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 420px; margin: 2rem auto; }
+  #track { position: relative; height: 56px; background: #dfe4ea; border-bottom: 4px dashed #5b6472; overflow: hidden; }
+  #train { position: absolute; left: 0; top: 6px; font-size: 2.2rem; transform: scaleX(-1); }
+  button { padding: .4rem .9rem; }
+  #log { max-height: 130px; overflow-y: auto; padding-left: 1.2rem; font-size: .85rem; }
+</style>
+</head>
+<body>
+<h2>Moving Train (Event Handling)</h2>
+<div id="track"><div id="train">&#128642;</div></div>
+<p>
+  <button id="start">Start</button> <button id="stop" disabled>Stop</button>
+  <button id="faster">Faster</button> <button id="slower">Slower</button>
+</p>
+<p id="status">stopped, speed 4</p>
+<p>Events handled: <b id="count">0</b></p>
+<ul id="log"></ul>
+<script>
+const $ = id => document.getElementById(id);
+let pos = 0, speed = 4, timer = null, events = 0;
+
+function move() {
+  const max = $('track').clientWidth - $('train').clientWidth;
+  pos = pos >= max ? 0 : pos + speed;
+  $('train').style.left = pos + 'px';
+}
+
+function log(text) {                                   // every handler calls this
+  $('count').textContent = ++events;
+  $('log').insertAdjacentHTML('afterbegin', `<li>${new Date().toLocaleTimeString()} - ${text}</li>`);
+  $('status').textContent = (timer ? 'running' : 'stopped') + ', speed ' + speed;
+}
+
+$('start').onclick  = () => { if (timer) return; timer = setInterval(move, 30); $('start').disabled = true; $('stop').disabled = false; log('Start clicked'); };
+$('stop').onclick   = () => { clearInterval(timer); timer = null; $('start').disabled = false; $('stop').disabled = true; log('Stop clicked'); };
+$('faster').onclick = () => { speed = Math.min(speed + 2, 20); log('Faster clicked, speed ' + speed); };
+$('slower').onclick = () => { speed = Math.max(speed - 2, 1);  log('Slower clicked, speed ' + speed); };
+</script>
+</body>
+</html>

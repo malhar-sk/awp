@@ -1,0 +1,8 @@
+/* HOW TO RUN (cmd / terminal, from inside this folder):
+   node server.js
+   then open http://localhost:3000 - server.js sends this file with Content-Type text/css.
+
+   P11 - Stylesheet for index.html. */
+body { font-family: Arial, sans-serif; background: #eef1f5; display: flex; justify-content: center; padding-top: 4rem; }
+.card { background: #fff; padding: 2rem; border-radius: 10px; max-width: 420px; box-shadow: 0 2px 10px rgba(0, 0, 0, .1); }
+h1 { margin-top: 0; color: #1f4e79; }
